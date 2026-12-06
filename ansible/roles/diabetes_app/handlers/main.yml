@@ -1,0 +1,6 @@
+---
+- name: Verify App Health
+  ansible.builtin.uri:
+    url: "http://localhost:{{ app_port | default(1012) }}/"
+    status_code: 200
+  ignore_errors: true

@@ -1,0 +1,36 @@
+---
+- name: Configure Nagios Core Monitoring & Custom Plugins
+  hosts: nagios_server
+  become: true
+
+  tasks:
+    - name: Ensure Nagios configuration directories exist
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        mode: '0755'
+      loop:
+        - /etc/nagios/objects
+        - /usr/local/nagios/libexec
+
+    - name: Copy Nagios core and object configurations
+      ansible.builtin.copy:
+        src: "../../nagios/etc/{{ item }}"
+        dest: "/etc/nagios/{{ item }}"
+        mode: '0644'
+      loop:
+        - nagios.cfg
+        - objects/hosts.cfg
+        - objects/services.cfg
+        - objects/commands.cfg
+        - objects/contacts.cfg
+        - objects/templates.cfg
+
+    - name: Deploy custom Nagios Docker & HTTP health plugins
+      ansible.builtin.copy:
+        src: "../../nagios/plugins/{{ item }}"
+        dest: "/usr/local/nagios/libexec/{{ item }}"
+        mode: '0755'
+      loop:
+        - check_docker.sh
+        - check_http_health.sh

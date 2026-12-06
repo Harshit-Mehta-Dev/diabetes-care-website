@@ -1,0 +1,11 @@
+---
+- name: Deploy Diabetes Care Platform Container
+  hosts: app_nodes
+  become: true
+  vars:
+    app_name: diabetes-care-app
+    docker_image: diabetes-care-platform:latest
+    app_port: 1012
+
+  roles:
+    - diabetes_app

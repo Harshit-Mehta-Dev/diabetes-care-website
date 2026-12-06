@@ -1,0 +1,32 @@
+---
+- name: Configure Puppet Master and Puppet Agent Nodes
+  hosts: puppet_master:puppet_agents
+  become: true
+
+  tasks:
+    - name: Ensure Puppet configuration directory exists
+      ansible.builtin.file:
+        path: /etc/puppetlabs/puppet
+        state: directory
+        mode: '0755'
+
+    - name: Deploy Puppet Master configuration
+      ansible.builtin.copy:
+        src: ../../puppet/master/puppet.conf
+        dest: /etc/puppetlabs/puppet/puppet.conf
+        mode: '0644'
+      when: "'puppet_master' in group_names"
+
+    - name: Deploy Puppet Agent configuration
+      ansible.builtin.copy:
+        src: ../../puppet/agent/puppet.conf
+        dest: /etc/puppetlabs/puppet/puppet.conf
+        mode: '0644'
+      when: "'puppet_agents' in group_names"
+
+    - name: Trigger Puppet Agent catalog run
+      ansible.builtin.command: puppet agent --test
+      register: puppet_run
+      changed_when: puppet_run.rc == 2
+      failed_when: puppet_run.rc not in [0, 2]
+      ignore_errors: true

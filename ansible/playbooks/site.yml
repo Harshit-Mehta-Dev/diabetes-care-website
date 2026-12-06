@@ -1,0 +1,17 @@
+---
+- name: End-to-End DevOps Infrastructure & Application Orchestration
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Verify target node connectivity
+      ansible.builtin.ping:
+
+- name: Bootstrap Puppet Master & Agent Infrastructure
+  ansible.builtin.import_playbook: setup_puppet.yml
+
+- name: Deploy Diabetes Care Application
+  ansible.builtin.import_playbook: deploy_app.yml
+
+- name: Configure Nagios Monitoring & Alerting
+  ansible.builtin.import_playbook: setup_nagios.yml

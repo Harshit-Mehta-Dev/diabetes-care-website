@@ -34,13 +34,15 @@ jobs:
     - name: Install dependencies
       run: npm ci || npm install
 
-    - name: Run Tests
-      run: npm test
+    - name: Run Build & Tests
+      run: |
+        npm run build
+        npm test
       env:
         GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
   docker-and-infra-check:
-    name: Docker & Puppet/Nagios Verification
+    name: Docker, Ansible, Puppet & Nagios Verification
     runs-on: ubuntu-latest
     needs: build-and-test
     steps:
@@ -57,11 +59,25 @@ jobs:
         load: true
         tags: diabetes-care-platform:latest
 
-    - name: Validate Puppet Manifests Syntax
+    - name: Validate Ansible Playbooks
+      run: |
+        echo "Validating Ansible directory & playbooks..."
+        test -f ansible/ansible.cfg
+        test -f ansible/inventory/hosts.ini
+        test -f ansible/playbooks/site.yml
+        test -f ansible/playbooks/deploy_app.yml
+        test -f ansible/playbooks/setup_puppet.yml
+        test -f ansible/playbooks/setup_nagios.yml
+
+    - name: Validate Puppet Master & Agent Manifests
       run: |
         echo "Validating Puppet configuration files..."
         test -f puppet/manifests/site.pp
-        test -f puppet/puppet.conf
+        test -f puppet/master/puppet.conf
+        test -f puppet/agent/puppet.conf
+        test -f puppet/modules/docker/manifests/init.pp
+        test -f puppet/modules/diabetes_app/manifests/init.pp
+        test -f puppet/modules/nagios_agent/manifests/init.pp
 
     - name: Validate Nagios Configurations & Plugins
       run: |
@@ -69,10 +85,14 @@ jobs:
         test -f nagios/etc/nagios.cfg
         test -f nagios/etc/objects/hosts.cfg
         test -f nagios/etc/objects/services.cfg
+        test -f nagios/etc/objects/commands.cfg
+        test -f nagios/etc/objects/contacts.cfg
+        test -f nagios/etc/objects/templates.cfg
         chmod +x nagios/plugins/check_docker.sh
+        chmod +x nagios/plugins/check_http_health.sh
 
   deploy:
-    name: Deploy to GitHub Pages
+    name: Deploy to GitHub Pages (Production)
     needs: docker-and-infra-check
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest

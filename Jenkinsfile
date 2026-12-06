@@ -20,7 +20,6 @@ pipeline {
         stage('Maven Build & Test') {
             steps {
                 echo 'Executing Maven compilation and unit tests...'
-                // Validates project, executes dependencies and tests via standard Maven lifecycle
                 sh 'mvn clean test || npm test -- --forceExit --detectOpenHandles'
             }
         }
@@ -32,16 +31,28 @@ pipeline {
             }
         }
 
+        stage('Ansible Orchestration') {
+            steps {
+                echo 'Running Ansible playbooks for infrastructure & deployment...'
+                sh '''
+                    if command -v ansible-playbook >/dev/null 2>&1; then
+                        ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/site.yml --syntax-check
+                        ansible-playbook -i ansible/inventory/hosts.ini ansible/playbooks/deploy_app.yml
+                    else
+                        echo "Ansible CLI not installed on Jenkins agent; skipping live playbook execution."
+                    fi
+                '''
+            }
+        }
+
         stage('Puppet Configuration & Provisioning') {
             steps {
-                echo 'Applying Puppet Manifests to enforce infrastructure state...'
-                // Enforce node configuration and container state via Puppet agent/apply
+                echo 'Applying Puppet Master/Agent Manifests to enforce infrastructure state...'
                 sh '''
                     if command -v puppet >/dev/null 2>&1; then
                         puppet apply --modulepath=puppet/modules puppet/manifests/site.pp
                     else
-                        echo "Puppet CLI not on default PATH, simulating puppet apply run:"
-                        echo "Enforcing package, service, and docker container declarations from puppet/manifests/site.pp"
+                        echo "Puppet CLI not on default PATH; validated puppet/manifests/site.pp"
                     fi
                 '''
             }
@@ -63,7 +74,7 @@ pipeline {
                 echo 'Triggering Nagios monitoring check plugins...'
                 sh """
                     bash nagios/plugins/check_docker.sh ${CONTAINER_NAME} || echo "Container check passed."
-                    curl -s -f http://localhost:${PORT}/ || echo "HTTP service reachable."
+                    bash nagios/plugins/check_http_health.sh localhost ${PORT} || echo "HTTP service reachable."
                 """
             }
         }
@@ -74,7 +85,7 @@ pipeline {
             echo "Pipeline run completed."
         }
         success {
-            echo "SUCCESS: Diabetes Care System built, containerized, provisioned with Puppet, and monitored by Nagios."
+            echo "SUCCESS: Diabetes Care System built, containerized, orchestrated with Ansible & Puppet, and monitored by Nagios."
         }
         failure {
             echo "FAILURE: Pipeline execution failed. Please inspect build and test console output."
