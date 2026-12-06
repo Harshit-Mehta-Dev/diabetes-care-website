@@ -35,53 +35,46 @@ app.use(cors({ origin: '*', methods: ['GET', 'POST'], credentials: true }));
 app.use(bodyParser.json());
 app.use(express.static('public'));
 
-const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { generateResponse, SUGGESTED_QUESTIONS } = require('./aiEngine');
 
-// Check for API Key presence
-if (!process.env.GEMINI_API_KEY) {
-    console.error('CRITICAL: GEMINI_API_KEY is not defined in the environment variables.');
-}
+// Suggested Questions Endpoint
+app.get('/api/ai/suggestions', (req, res) => {
+    res.json({ suggestions: SUGGESTED_QUESTIONS });
+});
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || 'MISSING_KEY');
+// Dedicated Local AI Chat Endpoint (JSON)
+app.post('/api/chat', (req, res) => {
+    const { message } = req.body;
+    if (!message) {
+        return res.status(400).json({ error: 'Message is required for chat.' });
+    }
+    const reply = generateResponse(message);
+    res.json({ reply });
+});
 
-// Streaming Chatbot API Endpoint
+// Streaming Chatbot API Endpoint (Dedicated Scratch AI - Zero External API)
 app.post('/api/chat/stream', async (req, res) => {
     try {
         const { message } = req.body;
-        
         if (!message) {
             return res.status(400).json({ error: 'Message is required for chat.' });
         }
-        
-        if (!process.env.GEMINI_API_KEY) {
-            throw new Error('Gemini API Key is missing. Please configure it in your .env file or Vercel settings.');
-        }
 
-        const model = genAI.getGenerativeModel({ 
-            model: "gemini-1.5-flash",
-            systemInstruction: "You are an expert Diabetes Care & General Health Assistant. " +
-                             "RULES:\n" +
-                             "1. For diabetes topics (Type 1, Type 2, diet, meds, exercise): provide comprehensive advice.\n" +
-                             "2. For ALL OTHER topics: provide helpful, precise, and polite answers.\n" +
-                             "3. Structure: Use simple line breaks.\n" +
-                             "4. Limit verbosity: Get straight to the point.\n" +
-                             "5. ALWAYS include a brief 1-sentence disclaimer to consult a doctor at the end."
-        });
+        const fullReply = generateResponse(message);
 
         res.setHeader('Content-Type', 'text/event-stream');
         res.setHeader('Cache-Control', 'no-cache');
         res.setHeader('Connection', 'keep-alive');
 
-        const result = await model.generateContentStream(message);
-
-        for await (const chunk of result.stream) {
-            const chunkText = chunk.text();
+        const words = fullReply.split(' ');
+        for (let i = 0; i < words.length; i += 4) {
+            const chunkText = words.slice(i, i + 4).join(' ') + (i + 4 < words.length ? ' ' : '');
             res.write(`data: ${JSON.stringify({ text: chunkText })}\n\n`);
         }
         res.write('data: [DONE]\n\n');
         res.end();
     } catch (error) {
-        console.error('Error with Gemini API Stream:', error);
+        console.error('Error with Local AI Stream:', error);
         if (!res.headersSent) {
             res.status(500).json({ error: error.message || 'Error processing your request' });
         } else {
@@ -219,6 +212,31 @@ app.get('/api/v1/reports/export', (req, res) => {
     });
     
     res.status(200).send(csv);
+});
+
+// Clinical Report / Lab Upload Store
+const uploadedReports = [];
+
+app.post('/api/v1/reports/upload', express.json({ limit: '10mb' }), (req, res) => {
+    const { fileName, fileType, fileSize, notes, category } = req.body;
+    if (!fileName) {
+        return res.status(400).json({ error: 'File name is required.' });
+    }
+    const record = {
+        id: Date.now().toString(),
+        fileName,
+        fileType: fileType || 'application/octet-stream',
+        fileSize: fileSize || 0,
+        category: category || 'Lab Report',
+        notes: notes || '',
+        uploadedAt: new Date().toISOString()
+    };
+    uploadedReports.unshift(record);
+    res.status(201).json({ success: true, report: record });
+});
+
+app.get('/api/v1/reports/list', (req, res) => {
+    res.json({ reports: uploadedReports });
 });
 
 // Start server

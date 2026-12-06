@@ -3,97 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diabetes Care Community Ecosystem</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>DiabetesCare — Intelligent Clinical Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="css/landing.css">
 </head>
 <body>
-    <header class="glass-header">
-        <div class="logo">
-            <i class="fas fa-heartbeat"></i>
-            <span>DiabetesCare Ecosystem</span>
+    <nav class="navbar">
+        <a href="index.html" class="brand">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <span>DiabetesCare</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="app.html#tracker">Sugar Tracker</a>
+            <a href="app.html#ask">Ask Doctor</a>
+            <a href="app.html#portal">Provider Portal</a>
+            <a href="app.html" class="btn-primary">
+                <span>Launch App</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
-        <nav>
-            <ul>
-                <li><a href="#features">Features</a></li>
-                <li><a href="#community">Community</a></li>
-                <li><a href="#algorithms">Algorithms</a></li>
-                <li><a href="app.html" class="btn-primary">Launch App</a></li>
-            </ul>
-        </nav>
-    </header>
+    </nav>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <div class="badge">Next-Generation Health Tech</div>
-                <h1>Empowering Your Diabetes Management Journey</h1>
-                <p>Move beyond simple tracking. Join a community-driven ecosystem powered by automated clinical decision logic, deep analytics, and real-time triage alerts.</p>
-                <div class="hero-actions">
-                    <a href="app.html" class="btn-primary large">Enter Dashboard</a>
-                    <a href="#features" class="btn-secondary large">Discover More</a>
-                </div>
-            </div>
-            <div class="hero-graphic">
-                <div class="glass-card floating">
-                    <i class="fas fa-chart-line card-icon"></i>
-                    <h3>Real-time Analytics</h3>
-                    <p>7-day and 14-day TIR (Time-in-Range) parsing.</p>
-                </div>
-                <div class="glass-card floating delayed">
-                    <i class="fas fa-shield-alt card-icon"></i>
-                    <h3>Clinical Triage</h3>
-                    <p>Immediate low-latency alerts for critical anomalies.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="features" class="features-section">
-            <h2>Architected for Precision</h2>
-            <div class="feature-grid">
-                <div class="glass-card">
-                    <i class="fas fa-tags feature-icon"></i>
-                    <h3>Contextual Logging</h3>
-                    <p>Log readings with vital tags (Pre-Meal, Fasting, Exercise) for highly accurate algorithm categorization.</p>
-                </div>
-                <div class="glass-card">
-                    <i class="fas fa-robot feature-icon"></i>
-                    <h3>Proactive AI Banners</h3>
-                    <p>Our Context-Aware Stream intercepts dangerous trends before you ask, displaying emergency protocols instantly.</p>
-                </div>
-                <div class="glass-card">
-                    <i class="fas fa-file-medical feature-icon"></i>
-                    <h3>One-Click Export</h3>
-                    <p>Generate elegant clinical summary sheets containing biometric trends and notes for your endocrinologist.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="community" class="community-section">
-            <div class="glass-panel wide">
-                <h2>A True Support System</h2>
-                <p>Don't manage diabetes alone. Connect through Peer Support Forums, Gamified Accountability Groups, and Expert AMAs with certified educators.</p>
-                <a href="app.html#community" class="btn-primary mt-20">Join the Community</a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="glass-footer">
-        <div class="footer-content">
-            <div class="brand">
-                <i class="fas fa-heartbeat"></i> DiabetesCare
-                <p>Advanced Clinical Triage & Tracking System</p>
-            </div>
-            <div class="links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms of Service</a>
-                <a href="#">Provider Portal</a>
+    <section class="hero">
+        <div>
+            <span class="hero-badge"><i class="fa-solid fa-shield-heart"></i> 100% Local AI • Zero External APIs</span>
+            <h1>Calm, Intelligent <span>Diabetes Care</span> in One Unified Workspace</h1>
+            <p>Track blood glucose with instant triage alerts, chat with our built-in Diabetes Care AI Assistant, consult doctors, upload lab reports, and connect with the community.</p>
+            <div class="hero-actions">
+                <a href="app.html" class="btn-primary">
+                    <i class="fa-solid fa-robot"></i> Open AI Command Center
+                </a>
+                <a href="app.html#tracker" class="btn-secondary">
+                    <i class="fa-solid fa-chart-line"></i> Log Blood Sugar
+                </a>
             </div>
         </div>
-        <div class="copyright">
-            &copy; 2026 Advanced Diabetes Care Lab. All rights reserved.
+
+        <div class="hero-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong><i class="fa-solid fa-wave-square" style="color:var(--sage-primary)"></i> Live Clinical Overview</strong>
+                <span style="font-size:0.8rem; color:var(--sage-primary); background:var(--sage-soft); padding:0.25rem 0.6rem; border-radius:999px;">Active</span>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="label">Target Fasting</div>
+                    <div class="value">80–130 <small style="font-size:0.8rem;font-weight:500;">mg/dL</small></div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Time in Range</div>
+                    <div class="value">&gt; 70%</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">AI Assistant</div>
+                    <div class="value" style="font-size:1.15rem;">Built-in Engine</div>
+                </div>
+                <div class="stat-box">
+                    <div class="label">Lab Uploads</div>
+                    <div class="value" style="font-size:1.15rem;">PDF / CSV / Img</div>
+                </div>
+            </div>
         </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>Everything You Need, Unified</h2>
+            <p>All clinical tools, AI guidance, and patient workflows combined into one smooth, creamy interface.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-robot"></i></div>
+                <h3>Scratch-Built AI Assistant</h3>
+                <p>Instant answers for hypoglycemia, hyperglycemia, diet, exercise, HbA1c, and medications—no external API keys required.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <h3>Sugar Level Tracker</h3>
+                <p>Log readings with context tags, view interactive charts, get automated triage alerts, and export CSV reports.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                <h3>Ask a Doctor</h3>
+                <p>Submit prioritized medical questions and keep track of your previous consultations in one place.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-file-medical"></i></div>
+                <h3>Provider Portal &amp; Uploads</h3>
+                <p>Upload lab reports, prescriptions, and glucose logs directly to your care workspace.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                <h3>Community Support</h3>
+                <p>Share daily wins, meal ideas, and tips with peers managing Type 1 and Type 2 diabetes.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-id-card"></i></div>
+                <h3>Personal Health Profile</h3>
+                <p>Store your diabetes type, medications, and target ranges for personalized tracking.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>DiabetesCare Platform • Built with Express, Docker, Ansible, Puppet &amp; Nagios</p>
     </footer>
 </body>
 </html>

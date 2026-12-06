@@ -3,196 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diabetes Care Ecosystem Dashboard</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>DiabetesCare — Unified Clinical Workspace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="container">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar glass-panel">
-            <div class="logo">
-                <i class="fas fa-heartbeat"></i>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div>
+            <a href="index.html" class="brand">
+                <i class="fa-solid fa-heart-pulse"></i>
                 <span>DiabetesCare</span>
-            </div>
-            <nav>
-                <ul>
-                    <li class="active"><a href="#home"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
-                    <li><a href="#tracker"><i class="fas fa-chart-line"></i> <span>Sugar Tracker</span></a></li>
-                    <li><a href="#community"><i class="fas fa-users"></i> <span>Community</span></a></li>
-                    <li><a href="#ask"><i class="fas fa-user-md"></i> <span>Provider Portal</span></a></li>
-                    <li><a href="#profile"><i class="fas fa-user-cog"></i> <span>Profile</span></a></li>
-                    <li><a href="index.html" style="margin-top: 40px; color: var(--danger-color);"><i class="fas fa-sign-out-alt"></i> <span>Exit</span></a></li>
-                </ul>
+            </a>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="dashboard"><i class="fa-solid fa-robot"></i> AI Assistant</button>
+                <button class="nav-item" data-target="tracker"><i class="fa-solid fa-chart-line"></i> Sugar Tracker</button>
+                <button class="nav-item" data-target="ask"><i class="fa-solid fa-user-doctor"></i> Ask a Doctor</button>
+                <button class="nav-item" data-target="community"><i class="fa-solid fa-users"></i> Community</button>
+                <button class="nav-item" data-target="portal"><i class="fa-solid fa-file-arrow-up"></i> Provider Portal</button>
+                <button class="nav-item" data-target="profile"><i class="fa-solid fa-id-card"></i> Profile</button>
             </nav>
-        </aside>
+        </div>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+        </div>
+    </aside>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Home Dashboard (Context-Aware Stream) -->
-            <section id="home" class="page active">
-                <h1>Command Center</h1>
-                
-                <div class="chatbot-container glass-panel">
-                    <div class="chatbot-header">
-                        <div class="chatbot-avatar">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div>
-                            <h3 style="margin: 0; font-size: 1.1rem; color: #fff;">Context-Aware Assistant</h3>
-                            <span style="font-size: 0.8rem; color: var(--success-color);">● Online & Monitoring</span>
-                        </div>
-                    </div>
-                    <div class="chatbot-messages" id="chatbot-messages">
-                        <div class="chatbot-message bot">
-                            Welcome back. I am continuously monitoring your physiological logs. How can I assist you today?
-                        </div>
-                    </div>
-                    <div class="chatbot-input">
-                        <input type="text" id="user-input" placeholder="Ask about trends, diet, or emergency protocols...">
-                        <button id="send-button"><i class="fas fa-paper-plane"></i></button>
-                    </div>
+    <main class="main-content">
+        <!-- 1. AI ASSISTANT -->
+        <section id="dashboard" class="page-section active">
+            <h1 class="section-title">Diabetes Care AI Assistant</h1>
+            <p class="section-subtitle">Built-in clinical knowledge engine — instant answers with zero external APIs.</p>
+            <div class="chat-box">
+                <div class="chat-header">
+                    <span><i class="fa-solid fa-robot"></i> <strong>Context-Aware Assistant</strong></span>
+                    <span style="font-size:0.82rem; opacity:0.9;">● Local Engine Active</span>
                 </div>
-            </section>
-
-            <!-- Sugar Tracker Page -->
-            <section id="tracker" class="page">
-                <h1>Advanced Analytics Engine</h1>
-                <div class="tracker-container">
-                    <div class="tracker-form glass-panel">
-                        <h3>Log Physiological Data</h3>
-                        <form id="sugar-form">
-                            <div class="form-group">
-                                <label for="sugar-level">Glucose Level (mg/dL)</label>
-                                <input type="number" id="sugar-level" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="context-tag">Context Tag</label>
-                                <select id="context-tag" required>
-                                    <option value="">Select Context...</option>
-                                    <option value="Fasting">Fasting</option>
-                                    <option value="Pre-Meal">Pre-Meal</option>
-                                    <option value="Post-Meal">Post-Meal (2h)</option>
-                                    <option value="Exercise">During/After Exercise</option>
-                                    <option value="Bedtime">Bedtime</option>
-                                </select>
-                            </div>
-                            <button type="submit" class="btn" style="width: 100%;">Submit Reading</button>
-                        </form>
-                    </div>
-                    
-                    <div class="tracker-graph glass-panel">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                            <h3 style="margin: 0;">Time-in-Range (TIR) Trends</h3>
-                            <button class="btn" id="export-btn" style="padding: 6px 15px; font-size: 0.9rem;">Export PDF</button>
-                        </div>
-                        <div class="chart-container">
-                            <canvas id="sugar-chart"></canvas>
-                        </div>
-                    </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="msg bot">Hello! I'm your dedicated <strong>Diabetes Care AI Assistant</strong>. Click any quick question below or type your own question about blood sugar, diet, exercise, HbA1c, or medications.</div>
                 </div>
-
-                <div class="tracker-history glass-panel">
-                    <h3>Recent Logs</h3>
-                    <table id="readings-table">
-                        <thead>
-                            <tr>
-                                <th>Date & Time</th>
-                                <th>Context</th>
-                                <th>Reading (mg/dL)</th>
-                                <th>Status Triage</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Javascript populated -->
-                        </tbody>
-                    </table>
+                <div class="quick-chips" id="quick-chips">
+                    <button class="chip" data-q="What should I do for low blood sugar?">Low blood sugar (15-15 rule)</button>
+                    <button class="chip" data-q="Best foods for Type 2 diabetes?">Best foods &amp; diet</button>
+                    <button class="chip" data-q="How does exercise affect glucose?">Exercise &amp; glucose</button>
+                    <button class="chip" data-q="What is a normal HbA1c and target range?">Normal HbA1c &amp; targets</button>
+                    <button class="chip" data-q="Why is my morning blood sugar high?">Morning high sugar</button>
+                    <button class="chip" data-q="How to manage high blood sugar?">High blood sugar</button>
                 </div>
-            </section>
+                <form class="chat-input-row" id="chat-form">
+                    <input type="text" id="chat-input" class="form-control" placeholder="Ask any question about diabetes care..." required>
+                    <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Send</button>
+                </form>
+            </div>
+        </section>
 
-            <!-- Community Shell -->
-            <section id="community" class="page">
-                <h1>Community Ecosystem</h1>
-                <div class="glass-panel" style="padding: 40px; text-align: center;">
-                    <i class="fas fa-users" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;"></i>
-                    <h2>Peer Support & Accountability</h2>
-                    <p style="max-width: 600px; margin: 0 auto; color: var(--text-light);">
-                        Connect with verified peers. Participate in Gamified Accountability Groups to maintain your Time-in-Range targets.
-                    </p>
-                    <button class="btn" style="margin-top: 30px;">Join a Cohort</button>
-                </div>
-            </section>
-
-            <!-- Provider Portal (Ask Doctor) -->
-            <section id="ask" class="page">
-                <h1>Clinical Triage Portal</h1>
-                <div class="tracker-container">
-                    <div class="tracker-form glass-panel">
-                        <h3>Submit Clinical Note</h3>
-                        <form id="question-form">
-                            <div class="form-group">
-                                <label for="priority">Triage Priority</label>
-                                <select id="priority" required>
-                                    <option value="Routine">Routine Inquiry</option>
-                                    <option value="Urgent">Urgent Review</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="question-title">Subject</label>
-                                <input type="text" id="question-title" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="question-details">Clinical Details / Symptoms</label>
-                                <textarea id="question-details" rows="5" required></textarea>
-                            </div>
-                            <button type="submit" class="btn" style="width: 100%;">Transmit Securely</button>
-                        </form>
-                    </div>
-                    <div class="tracker-history glass-panel">
-                        <h3>Prior Transmissions</h3>
-                        <div id="questions-list">
-                            <p style="color: var(--text-light); font-style: italic;">No records found.</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Profile Page -->
-            <section id="profile" class="page">
-                <h1>Medical Metadata</h1>
-                <div class="profile-card glass-panel">
-                    <form id="profile-form">
+        <!-- 2. SUGAR TRACKER -->
+        <section id="tracker" class="page-section">
+            <h1 class="section-title">Sugar Level Tracker</h1>
+            <p class="section-subtitle">Log readings, monitor trends, and get instant clinical triage alerts.</p>
+            <div id="triage-alert" class="alert-banner"></div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Add New Reading</h3>
+                    <form id="tracker-form">
                         <div class="form-group">
-                            <label for="name">Patient Name</label>
-                            <input type="text" id="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="diabetes-type">Diagnostic Category</label>
-                            <select id="diabetes-type" required>
-                                <option value="">Select</option>
-                                <option value="type1">Type 1</option>
-                                <option value="type2">Type 2</option>
-                                <option value="gestational">Gestational</option>
+                            <label>Time of Day / Context</label>
+                            <select id="reading-time" class="form-control" required>
+                                <option value="Fasting (Morning)">Fasting (Morning)</option>
+                                <option value="Pre-Meal">Pre-Meal</option>
+                                <option value="Post-Meal">Post-Meal (2 hrs)</option>
+                                <option value="Bedtime">Bedtime</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label for="medications">Active Regimens (Insulin/Oral)</label>
-                            <textarea id="medications" rows="3"></textarea>
+                            <label>Sugar Level (mg/dL)</label>
+                            <input type="number" id="reading-value" class="form-control" min="20" max="600" placeholder="e.g. 115" required>
                         </div>
-                        <button type="submit" class="btn" style="width: 100%;">Update Baseline</button>
+                        <div class="form-group">
+                            <label>Notes (optional)</label>
+                            <input type="text" id="reading-notes" class="form-control" placeholder="e.g. After 20 min walk">
+                        </div>
+                        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                            <button type="submit" class="btn"><i class="fa-solid fa-plus"></i> Add Reading</button>
+                            <button type="button" id="export-csv-btn" class="btn btn-outline"><i class="fa-solid fa-download"></i> Export CSV</button>
+                        </div>
                     </form>
                 </div>
-            </section>
-        </main>
-    </div>
+                <div class="card">
+                    <h3>Your Sugar Levels</h3>
+                    <canvas id="sugarChart" height="210"></canvas>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Recent Readings</h3>
+                <table>
+                    <thead><tr><th>Date &amp; Time</th><th>Context</th><th>Reading (mg/dL)</th><th>Status</th><th>Notes</th></tr></thead>
+                    <tbody id="readings-tbody"></tbody>
+                </table>
+            </div>
+        </section>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="js/main.js"></script>
-    <script src="js/chatbot.js"></script>
-    <script src="js/profile.js"></script>
-    <script src="js/tracker.js"></script>
-    <script src="js/ask.js"></script>
+        <!-- 3. ASK A DOCTOR -->
+        <section id="ask" class="page-section">
+            <h1 class="section-title">Ask a Doctor</h1>
+            <p class="section-subtitle">Submit your clinical questions and review previous consultations.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Submit Your Question</h3>
+                    <form id="ask-form">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="ask-email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Subject</label>
+                            <input type="text" id="ask-title" class="form-control" placeholder="e.g. Morning glucose spike" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="ask-priority" class="form-control">
+                                <option value="routine">Routine</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Details</label>
+                            <textarea id="ask-details" class="form-control" rows="4" placeholder="Describe your symptoms or readings..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fa-solid fa-paper-plane"></i> Submit Question</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Your Previous Questions</h3>
+                    <div id="previous-questions" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. COMMUNITY -->
+        <section id="community" class="page-section">
+            <h1 class="section-title">Community Support</h1>
+            <p class="section-subtitle">Share tips, recipes, and encouragement with fellow members.</p>
+            <div class="card">
+                <form id="community-form" style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <input type="text" id="community-input" class="form-control" style="flex:1;" placeholder="Share a healthy meal tip or daily win..." required>
+                    <button type="submit" class="btn"><i class="fa-solid fa-share"></i> Post</button>
+                </form>
+            </div>
+            <div id="community-feed" style="display:flex; flex-direction:column; gap:1rem;"></div>
+        </section>
+
+        <!-- 5. PROVIDER PORTAL & FILE UPLOADS -->
+        <section id="portal" class="page-section">
+            <h1 class="section-title">Provider Portal &amp; Lab Uploads</h1>
+            <p class="section-subtitle">Upload lab reports, prescriptions, and clinical documents.</p>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Upload Clinical Document</h3>
+                    <form id="upload-form">
+                        <div class="form-group">
+                            <label>Document Category</label>
+                            <select id="upload-category" class="form-control">
+                                <option value="Lab Report (HbA1c / Blood)">Lab Report (HbA1c / Blood)</option>
+                                <option value="Prescription">Prescription</option>
+                                <option value="CGM / Glucometer Export">CGM / Glucometer Export</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select File (PDF, PNG, JPG, CSV)</label>
+                            <input type="file" id="upload-file" class="form-control" accept=".pdf,.png,.jpg,.jpeg,.csv,.txt" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Notes for Provider</label>
+                            <input type="text" id="upload-notes" class="form-control" placeholder="e.g. Q4 Fasting Lab Results">
+                        </div>
+                        <button type="submit" class="btn"><i class="fa-solid fa-cloud-arrow-up"></i> Upload Document</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Uploaded Documents</h3>
+                    <table>
+                        <thead><tr><th>File Name</th><th>Category</th><th>Size</th><th>Date</th></tr></thead>
+                        <tbody id="uploads-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PROFILE -->
+        <section id="profile" class="page-section">
+            <h1 class="section-title">Your Health Profile</h1>
+            <p class="section-subtitle">Manage your personal diabetes care details.</p>
+            <div class="card" style="max-width:640px;">
+                <form id="profile-form">
+                    <div class="form-group"><label>Full Name</label><input type="text" id="prof-name" class="form-control" placeholder="Enter your name"></div>
+                    <div class="form-group"><label>Age</label><input type="number" id="prof-age" class="form-control" placeholder="e.g. 34"></div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="prof-gender" class="form-control">
+                            <option value="">Select</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Diabetes Type</label>
+                        <select id="prof-type" class="form-control">
+                            <option value="">Select</option><option value="Type 1">Type 1</option><option value="Type 2">Type 2</option><option value="Gestational">Gestational</option><option value="Prediabetes">Prediabetes</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Current Medications</label><textarea id="prof-meds" class="form-control" rows="3" placeholder="e.g. Metformin 500mg"></textarea></div>
+                    <button type="submit" class="btn"><i class="fa-solid fa-floppy-disk"></i> Save Profile</button>
+                    <span id="profile-saved" style="margin-left:1rem; color:var(--sage-primary); font-weight:600; display:none;">✓ Saved!</span>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/app.js"></script>
 </body>
 </html>
