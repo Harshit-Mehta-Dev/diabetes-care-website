@@ -94,7 +94,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages (Production)
     needs: docker-and-infra-check
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
